@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+readonly BREW_PACKAGES=(stow helix tmux gh eza bat)
+DRY_RUN=0
+
+usage() {
+  cat <<'EOF' >&2
+Usage: bootstrap [--dry-run]
+EOF
+}
+
+print_or_run() {
+  if ((DRY_RUN)); then
+    printf '%s\n' "$*"
+  else
+    "$@"
+  fi
+}
+
+while (($# > 0)); do
+  case "$1" in
+    --dry-run)
+      DRY_RUN=1
+      ;;
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    *)
+      usage
+      exit 1
+      ;;
+  esac
+  shift
+done
+
+if ! command -v brew >/dev/null 2>&1; then
+  if ((DRY_RUN)); then
+    printf '%s\n' '/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"'
+  else
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  fi
+fi
+
+print_or_run brew install "${BREW_PACKAGES[@]}"
