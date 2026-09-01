@@ -43,7 +43,7 @@ These stay local to the machine:
 
 ## Notes
 
-- `scripts/bootstrap` installs the core CLI tools used by this repo: `stow`, `helix`, `tmux`, `gh`, `eza`, and `bat`.
+- `scripts/bootstrap` installs the core CLI tools used by this repo: `stow`, `helix`, `tmux`, `gh`, `eza`, `bat`, and `herdr`. It also installs Zed.
 - Oh My Zsh remains the shell framework for now.
-- Install GUI apps like Ghostty separately.
+- Install other GUI apps like Ghostty separately.
 - For tmux plugins on a fresh machine, clone TPM with `git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm`, then open tmux and run `prefix + I`.

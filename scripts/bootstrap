@@ -2,7 +2,8 @@
 
 set -euo pipefail
 
-readonly BREW_PACKAGES=(stow helix tmux gh eza bat)
+readonly BREW_PACKAGES=(stow helix tmux gh eza bat herdr)
+readonly BREW_CASKS=(zed)
 DRY_RUN=0
 
 usage() {
@@ -45,3 +46,4 @@ if ! command -v brew >/dev/null 2>&1; then
 fi
 
 print_or_run brew install "${BREW_PACKAGES[@]}"
+print_or_run brew install --cask "${BREW_CASKS[@]}"
